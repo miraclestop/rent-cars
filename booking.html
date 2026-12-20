@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation | Miracles Car</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .booking-header {
+            gap: 15px;
+        }
+
+        .language-select {
+            background: #1b1b1b;
+            color: #fff;
+            border: 1px solid #c9a45c;
+            border-radius: 6px;
+            padding: 10px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .language-select option {
+            background: #1b1b1b;
+            color: #fff;
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #c9a45c;
+            background: #1b1b1b;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        html[dir="rtl"] body {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .booking-page,
+        html[dir="rtl"] .booking-card {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .booking-intro,
+        html[dir="rtl"] .booking-car,
+        html[dir="rtl"] .login-section {
+            text-align: right;
+        }
+
+        @media (max-width: 600px) {
+            .language-select {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .theme-toggle {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="booking-header">
+        <a href="index.html" class="booking-logo">
+            MIRACLES <span>CAR</span>
+        </a>
+
+        <a href="index.html" class="back-link" data-i18n="back">
+            ← Retour
+        </a>
+
+        <select class="language-select" id="language-select" aria-label="Choose language">
+            <option value="fr">🇫🇷 FR</option>
+            <option value="ar">🇲🇦 AR</option>
+            <option value="es">🇪🇸 ES</option>
+            <option value="en">🇬🇧 EN</option>
+        </select>
+
+        <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Activer le mode sombre"
+            title="Changer le thème">
+            🌙
+        </button>
+    </header>
+
+    <main class="booking-page">
+
+        <div class="booking-intro">
+            <p data-i18n="booking_brand">MIRACLES CAR — AGADIR</p>
+            <h1 data-i18n="booking_title">Réservez votre voiture</h1>
+            <p data-i18n="booking_description">
+                Quelques étapes simples pour commencer votre voyage.
+            </p>
+        </div>
+
+        <div class="booking-card">
+
+            <div class="booking-car">
+                <p data-i18n="your_selection">VOTRE SÉLECTION</p>
+                <h2 id="selected-car">Votre voiture</h2>
+                <h3 id="selected-price">-- DH / JOUR</h3>
+            </div>
+
+            <div class="booking-divider"></div>
+
+            <div class="login-section">
+                <h2 data-i18n="login_title">Connectez-vous</h2>
+                <p data-i18n="login_description">Choisissez votre méthode de connexion</p>
+
+                <button class="login-button google-login"
+                    onclick="demoLogin('Google')"
+                    data-i18n="google_login">
+                    Continuer avec Google
+                </button>
+
+                <button class="login-button facebook-login"
+                    onclick="demoLogin('Facebook')"
+                    data-i18n="facebook_login">
+                    Continuer avec Facebook
+                </button>
+
+                <div class="login-separator">
+                    <span data-i18n="or">OU</span>
+                </div>
+
+                <input
+                    type="tel"
+                    id="phone-number"
+                    placeholder="Votre numéro de téléphone"
+                    data-i18n-placeholder="phone_placeholder"
+                >
+
+                <button class="login-button phone-login"
+                    onclick="demoLogin('Téléphone')"
+                    data-i18n="phone_login">
+                    Continuer avec téléphone
+                </button>
+
+                <p class="login-note" data-i18n="terms">
+                    En continuant, vous acceptez nos conditions d'utilisation.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

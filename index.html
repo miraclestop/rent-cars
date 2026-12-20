@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miracles Car | Location de voitures</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .language-select {
+            background: #1b1b1b;
+            color: #fff;
+            border: 1px solid #c9a45c;
+            border-radius: 6px;
+            padding: 10px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .language-select option {
+            background: #1b1b1b;
+            color: #fff;
+        }
+
+        .header {
+            gap: 18px;
+        }
+
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 50%;
+            border: 1px solid #c9a45c;
+            background: #1b1b1b;
+            color: #fff;
+            font-size: 21px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+            background: #303030;
+        }
+
+        html[dir="rtl"] body {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .hero-content,
+        html[dir="rtl"] .section-title,
+        html[dir="rtl"] .car-details {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .hero-bottom {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .booking-header,
+        html[dir="rtl"] .booking-card {
+            direction: rtl;
+        }
+
+        @media (max-width: 700px) {
+            .language-select {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .theme-toggle {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            <div class="logo-icon">M</div>
+            <div class="logo-text">
+                MIRACLES <span>CAR</span>
+                <small>DRIVE YOUR MOMENT</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#home" data-i18n="nav_home">Accueil</a>
+            <a href="#cars" data-i18n="nav_cars">Nos voitures</a>
+            <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <a href="#cars" class="header-button" data-i18n="header_book">
+            Réserver maintenant ↗
+        </a>
+
+        <select class="language-select" id="language-select" aria-label="Choose language">
+            <option value="fr">🇫🇷 FR</option>
+            <option value="ar">🇲🇦 AR</option>
+            <option value="es">🇪🇸 ES</option>
+            <option value="en">🇬🇧 EN</option>
+        </select>
+
+        <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Activer le mode sombre"
+            title="Changer le thème">
+            🌙
+        </button>
+
+    </header>
+
+    <section class="hero" id="home">
+
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="car-background.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <p class="subtitle" data-i18n="hero_subtitle">
+                LOCATION DE VOITURES • AGADIR
+            </p>
+
+            <h1>
+                <span data-i18n="hero_title1">Welcome!</span><br>
+                
+            </h1>
+
+            <p class="description" data-i18n="hero_description">
+                Découvrez notre collection de véhicules
+                et profitez de votre voyage en toute liberté.
+            </p>
+
+            <a href="#cars" class="hero-button" data-i18n="hero_button">
+                Découvrir nos voitures →
+            </a>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>AGADIR — MAROC</span>
+            <span data-i18n="hero_bottom">VOTRE VOYAGE COMMENCE ICI ↓</span>
+            <span>01 / 08</span>
+        </div>
+
+    </section>
+
+    <section class="cars-section" id="cars">
+
+        <div class="section-title">
+            <p data-i18n="collection">NOTRE COLLECTION</p>
+            <h2>
+                <span data-i18n="choose_car">Choose your</span>
+                <span data-i18n="car_word">car.</span>
+            </h2>
+        </div>
+
+        <div class="cars-container">
+
+            <!-- BMW -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="car1.jpg" alt="BMW Série 3">
+                    <span class="car-status available" data-i18n="available">● Disponible</span>
+                </div>
+                <div class="car-details">
+                    <p class="car-category" data-i18n="sedan_auto">BERLINE • AUTOMATIQUE</p>
+                    <h3>BMW Série 3</h3>
+                    <div class="car-price">700 <span data-i18n="per_day">DH / JOUR</span></div>
+                    <div class="car-features">
+                        <span data-i18n="five_seats">5 Places</span>
+                        <span data-i18n="automatic">Automatique</span>
+                        <span data-i18n="air_conditioning">Climatisation</span>
+                    </div>
+                    <button class="book-button" onclick="bookCar('BMW Série 3', 700)" data-i18n="book_button">
+                        Réserver maintenant ↗
+                    </button>
+                </div>
+            </div>
+
+            <!-- MERCEDES -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="car2.jpg" alt="Mercedes Classe C">
+                    <span class="car-status available" data-i18n="available">● Disponible</span>
+                </div>
+                <div class="car-details">
+                    <p class="car-category" data-i18n="sedan_auto">BERLINE • AUTOMATIQUE</p>
+                    <h3>Mercedes Classe C</h3>
+                    <div class="car-price">800 <span data-i18n="per_day">DH / JOUR</span></div>
+                    <div class="car-features">
+                        <span data-i18n="five_seats">5 Places</span>
+                        <span data-i18n="automatic">Automatique</span>
+                        <span data-i18n="air_conditioning">Climatisation</span>
+                    </div>
+                    <button class="book-button" onclick="bookCar('Mercedes Classe C', 800)" data-i18n="book_button">
+                        Réserver maintenant ↗
+                    </button>
+                </div>
+            </div>
+
+            <!-- RANGE ROVER -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="car3.jpg" alt="Range Rover Evoque">
+                    <span class="car-status reserved" data-i18n="reserved">◷ Réservée</span>
+                </div>
+                <div class="car-details">
+                    <p class="car-category" data-i18n="suv_auto">SUV • AUTOMATIQUE</p>
+                    <h3>Range Rover Evoque</h3>
+                    <div class="car-price">950 <span data-i18n="per_day">DH / JOUR</span></div>
+                    <div class="car-features">
+                        <span data-i18n="five_seats">5 Places</span>
+                        <span data-i18n="automatic">Automatique</span>
+                        <span data-i18n="air_conditioning">Climatisation</span>
+                    </div>
+                    <button class="book-button" disabled data-i18n="unavailable">
+                        Indisponible
+                    </button>
+                </div>
+            </div>
+
+            <!-- PORSCHE -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="car4.jpg" alt="Porsche 911">
+                    <span class="car-status available" data-i18n="available">● Disponible</span>
+                </div>
+                <div class="car-details">
+                    <p class="car-category" data-i18n="sport_auto">SPORT • AUTOMATIQUE</p>
+                    <h3>Porsche 911</h3>
+                    <div class="car-price">1500 <span data-i18n="per_day">DH / JOUR</span></div>
+                    <div class="car-features">
+                        <span data-i18n="two_seats">2 Places</span>
+                        <span data-i18n="automatic">Automatique</span>
+                        <span data-i18n="air_conditioning">Climatisation</span>
+                    </div>
+                    <button class="book-button" onclick="bookCar('Porsche 911', 1500)" data-i18n="book_button">
+                        Réserver maintenant ↗
+                    </button>
+                </div>
+            </div>
+
+            <!-- VOLKSWAGEN -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="car5.jpg" alt="Volkswagen Golf 8">
+                    <span class="car-status available" data-i18n="available">● Disponible</span>
+                </div>
+                <div class="car-details">
+                    <p class="car-category" data-i18n="city_manual">CITADINE • MANUELLE</p>
+                    <h3>Volkswagen Golf 8</h3>
+                    <div class="car-price">450 <span data-i18n="per_day">DH / JOUR</span></div>
+                    <div class="car-features">
+                        <span data-i18n="five_seats">5 Places</span>
+                        <span data-i18n="manual">Manuelle</span>
+                        <span data-i18n="air_conditioning">Climatisation</span>
+                    </div>
+                    <button class="book-button" onclick="bookCar('Volkswagen Golf 8', 450)" data-i18n="book_button">
+                        Réserver maintenant ↗
+                    </button>
+                </div>
+            </div>
+
+            <!-- AUDI -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="car6.jpg" alt="Audi A3">
+                    <span class="car-status reserved" data-i18n="reserved">◷ Réservée</span>
+                </div>
+                <div class="car-details">
+                    <p class="car-category" data-i18n="sedan_auto">BERLINE • AUTOMATIQUE</p>
+                    <h3>Audi A3</h3>
+                    <div class="car-price">600 <span data-i18n="per_day">DH / JOUR</span></div>
+                    <div class="car-features">
+                        <span data-i18n="five_seats">5 Places</span>
+                        <span data-i18n="automatic">Automatique</span>
+                        <span data-i18n="air_conditioning">Climatisation</span>
+                    </div>
+                    <button class="book-button" disabled data-i18n="unavailable">
+                        Indisponible
+                    </button>
+                </div>
+            </div>
+
+            <!-- DACIA -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="car7.jpg" alt="Dacia Duster">
+                    <span class="car-status available" data-i18n="available">● Disponible</span>
+                </div>
+                <div class="car-details">
+                    <p class="car-category" data-i18n="suv_manual">SUV • MANUELLE</p>
+                    <h3>Dacia Duster</h3>
+                    <div class="car-price">380 <span data-i18n="per_day">DH / JOUR</span></div>
+                    <div class="car-features">
+                        <span data-i18n="five_seats">5 Places</span>
+                        <span data-i18n="manual">Manuelle</span>
+                        <span data-i18n="air_conditioning">Climatisation</span>
+                    </div>
+                    <button class="book-button" onclick="bookCar('Dacia Duster', 380)" data-i18n="book_button">
+                        Réserver maintenant ↗
+                    </button>
+                </div>
+            </div>
+
+            <!-- RENAULT -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="car8.jpg" alt="Renault Clio 5">
+                    <span class="car-status unavailable" data-i18n="out_of_service">× Hors service</span>
+                </div>
+                <div class="car-details">
+                    <p class="car-category" data-i18n="city_manual">CITADINE • MANUELLE</p>
+                    <h3>Renault Clio 5</h3>
+                    <div class="car-price">320 <span data-i18n="per_day">DH / JOUR</span></div>
+                    <div class="car-features">
+                        <span data-i18n="five_seats">5 Places</span>
+                        <span data-i18n="manual">Manuelle</span>
+                        <span data-i18n="air_conditioning">Climatisation</span>
+                    </div>
+                    <button class="book-button" disabled data-i18n="unavailable">
+                        Indisponible
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h3>MIRACLES CAR</h3>
+        <p>Drive your moment.</p>
+        <p>© 2026 Miracles Car. Demo Website.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
